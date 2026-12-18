@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" alt="Adron30 · computer engineering at La Salle, Barcelona · no cloud" width="100%">
+  <img src="assets/hero.svg" alt="Marc Moreno · Adron30 · computer engineering at La Salle, Barcelona" width="100%">
 </p>
 
 <img src="assets/section-whoami.svg" alt="01 · whoami" width="100%">

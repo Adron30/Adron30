@@ -62,35 +62,32 @@ def build_hero():
     body.append(spray_splatter(1000, 300, 70, ACID, seed=4, drip_count=4, drip_length=90))
     body.append(spray_splatter(612, 530, 40, MAGENTA, seed=9, drip_count=3, drip_length=40))
 
-    # The handle, tilted, printed off register; every few seconds it tears apart like a signal from another dimension
+    # The name in two lines, tilted, printed off register; every few seconds it tears apart like a signal from another dimension
     name_plates = ((CYAN, -12, -6), (YELLOW, 11, 8))
-    handle_markup, handle_shape, handle_width = misprinted_lettering("ADRON", "display", 262, 60, 470, outline_width=10,
-                                                                     plates=name_plates)
-    number_markup, number_shape, number_width = misprinted_lettering("30", "block", 196, 60 + handle_width + 18, 470,
-                                                                     fill=YELLOW, outline_width=10,
-                                                                     plates=((MAGENTA, -12, -6), (CYAN, 11, 8)))
-    body.append(f'<g transform="rotate(-6 60 470)">')
-    body.append(glitched("handle", handle_markup + number_markup, (44, 200, handle_width + number_width + 50, 290),
-                         delay_seconds=1.4, period_seconds=5.5, shape_path_data=handle_shape + number_shape,
+    first_line, first_shape, first_width = misprinted_lettering("MARC", "display", 205, 66, 300, outline_width=10, plates=name_plates)
+    second_line, second_shape, second_width = misprinted_lettering("MORENO", "display", 205, 66, 492, outline_width=10, plates=name_plates)
+    body.append(f'<g transform="rotate(-5 66 492)">')
+    body.append(glitched("name", first_line + second_line, (50, 130, max(first_width, second_width) + 40, 380),
+                         delay_seconds=1.4, period_seconds=5.5, shape_path_data=first_shape + second_shape,
                          shift_pixels=32, slice_count=6, seed=3))
-    body.append(crosshair(60 + handle_width + 18 + number_width / 2, 395, 54, PAPER, stroke_width=4))
     body.append("</g>")
 
-    # Spray tag across the slab
-    tag_path, tag_width = text_path("no cloud.", "graffiti", 74, 0, 0)
+    # The handle sprayed over the name as a tag
+    tag_path, tag_width = text_path("Adron30", "graffiti", 120, 0, 0)
     tag_markup = (
-        f'<path d="{tag_path}" fill="{INK}" stroke="{INK}" stroke-width="12" stroke-linejoin="round" transform="translate(6 7)"/>'
-        f'<path d="{tag_path}" fill="{INK}" stroke="{INK}" stroke-width="12" stroke-linejoin="round"/>'
-        f'<path d="{tag_path}" fill="{ACID}" stroke="{ACID}" stroke-width="3" stroke-linejoin="round"/>'
+        f'<path d="{tag_path}" fill="{INK}" stroke="{INK}" stroke-width="16" stroke-linejoin="round" transform="translate(8 9)"/>'
+        f'<path d="{tag_path}" fill="{INK}" stroke="{INK}" stroke-width="16" stroke-linejoin="round"/>'
+        f'<path d="{tag_path}" fill="{ACID}" stroke="{ACID}" stroke-width="4" stroke-linejoin="round"/>'
+        f'<g fill="{ACID}" stroke="{INK}" stroke-width="2.5"><circle cx="{tag_width + 18:.0f}" cy="-66" r="7"/><circle cx="{tag_width + 36:.0f}" cy="-46" r="4"/></g>'
     )
-    body.append(f'<g transform="translate(742 480) rotate(-8)">'
-                + glitched("tag", tag_markup, (-10, -60, tag_width + 30, 80), delay_seconds=4.1, period_seconds=7.0,
-                           shape_path_data=tag_path, shift_pixels=16, slice_count=3, pixel_fill="magenta", seed=8,
+    body.append(f'<g transform="translate(740 490) rotate(-9)">'
+                + glitched("tag", tag_markup, (-10, -100, tag_width + 50, 130), delay_seconds=4.1, period_seconds=7.0,
+                           shape_path_data=tag_path, shift_pixels=18, slice_count=3, pixel_fill="magenta", seed=8,
                            invert_band=False)
                 + "</g>")
 
     # Marker doodles
-    body.append(marker_doodle("crown", 132, 196, 34, YELLOW, rotation=-14))
+    body.append(marker_doodle("crown", 572, 178, 24, YELLOW, rotation=-14, stroke_width=4.5))
     body.append(marker_doodle("bolt", 1210, 410, 30, CYAN, rotation=14, stroke_width=4.5))
     body.append(marker_doodle("x", 820, 120, 13, MAGENTA, stroke_width=6))
 
@@ -128,8 +125,8 @@ def build_hero():
                 + plain_lettering("BCN", "display", 34, 170, 36, MAGENTA, anchor="end")[0] + "</g>")
 
     # Marker note with an arrow at the name
-    note_markup, note_width = plain_lettering("builds the tools he can't find", "marker", 28, 430, 196, PAPER)
-    body.append(f'<g transform="rotate(-5 430 196)">{note_markup}</g>')
+    note_markup, note_width = plain_lettering("builds the tools he can't find", "marker", 28, 560, 236, PAPER)
+    body.append(f'<g transform="rotate(-7 560 236)">{note_markup}</g>')
 
     # Terminal prompt with a blinking block cursor
     prompt_markup, prompt_width = plain_lettering("~/adron30 > swift build -c release", "mono_bold", 19, 66, 580, PAPER)
@@ -146,8 +143,8 @@ def build_hero():
     body.append(f'<rect width="{CANVAS_WIDTH}" height="{height}" filter="url(#grain)" opacity="0.5"/>')
     write_asset("hero.svg", svg_document(
         CANVAS_WIDTH, height, "".join(body),
-        title="Adron30",
-        description="Punk comic-print banner: the handle Adron30 off register over a magenta slab, hazard tape, spray paint, a no cloud tag and stickers for on-device AI and the stack",
+        title="Marc Moreno · Adron30",
+        description="Punk comic-print banner: the name Marc Moreno off register over a magenta slab, an Adron30 spray tag, hazard tape and stickers for on-device AI and the stack",
     ))
 
 
