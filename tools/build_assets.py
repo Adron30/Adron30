@@ -292,28 +292,28 @@ def build_bench_page():
         body.append(f'<rect x="{label_x}" y="428" width="10" height="10" fill="{speaker_colors[label_index]}"/>')
         body.append(plain_lettering(label, "mono_bold", 13, label_x + 16, 438, PAPER, extra='opacity="0.75"')[0])
     body.append(panel_title("SIRENS", 52, 178, PAPER, INK, ((CYAN, -7, -4), (MAGENTA, 6, 5)), "the one that listens", MAGENTA, size_pixels=112, glitch_delay_seconds=0.9))
-    body.append(text_block(["Records a lecture or a meeting and gives back",
-                            "who said what, a summary and the tasks with",
-                            "their dates, filed as Markdown where it belongs"], "mono", 18, 54, 220, 26, PAPER, 0.9))
+    body.append(text_block(["Records a meeting and gives back who said",
+                            "what, a summary and the tasks with their",
+                            "dates, filed as Markdown where it belongs"], "mono", 18, 54, 220, 26, PAPER, 0.9))
     body.append(chip_row(["SWIFT 6", "WHISPERKIT", "SPEAKERKIT", "MLX"], 54, 312, CYAN, INK)[0])
 
     # What comes out the other end: a Markdown page, pinned at an angle
     note_lines = [("## Summary", "mono_bold", INK), ("- speaker turns, timestamped", "mono", INK),
                   ("- key points per topic", "mono", INK), ("## Tasks", "mono_bold", INK),
-                  ("- [ ] problem set · due 22/12", "mono", MAGENTA), ("- [ ] read chapter 4", "mono", MAGENTA)]
+                  ("- [ ] send the budget · 22/12", "mono", MAGENTA), ("- [ ] book the demo for friday", "mono", MAGENTA)]
     note_markup = [f'<rect x="4" y="6" width="300" height="214" fill="{INK}"/>',
                    f'<rect width="300" height="214" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>',
                    f'<rect width="300" height="34" fill="{CYAN}" stroke="{INK}" stroke-width="4"/>',
-                   plain_lettering("lecture-2026-12-18.md", "mono_bold", 14, 14, 23, INK, tracking_em=0.02)[0]]
+                   plain_lettering("meeting-2026-12-18.md", "mono_bold", 14, 14, 23, INK, tracking_em=0.02)[0]]
     for line_index, (line_text, line_font, line_color) in enumerate(note_lines):
         note_markup.append(plain_lettering(line_text, line_font, 14, 16, 62 + line_index * 26, line_color)[0])
     body.append(f'<g transform="translate(720 62) rotate(3)">{"".join(note_markup)}</g>')
-    body.append(f'<g transform="rotate(-6 760 300)">{plain_lettering("filed for you", "marker", 24, 742, 304, ACID)[0]}</g>')
+    body.append(f'<g transform="rotate(-6 760 300)">{plain_lettering("filed for you", "marker", 24, 742, 318, ACID)[0]}</g>')
 
     body.append(starburst(1124, 150, 104, 80, 14, YELLOW))
-    body.append(plain_lettering("3-7%", "display", 44, 1124, 150, INK, anchor="middle")[0])
+    body.append(plain_lettering("3.0%", "display", 44, 1124, 150, INK, anchor="middle")[0])
     body.append(plain_lettering("WER", "mono_bold", 12, 1124, 168, INK, anchor="middle", tracking_em=0.12)[0])
-    body.append(plain_lettering("ON LECTURES", "mono_bold", 10, 1124, 182, INK, anchor="middle", tracking_em=0.06)[0])
+    body.append(plain_lettering("SPONTANEOUS SPEECH", "mono_bold", 9, 1124, 181, INK, anchor="middle", tracking_em=0.04)[0])
     body.append("</g>")
 
     # Panel 2 · PICLab, full width: logic-analyser traces scrolling past

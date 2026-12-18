@@ -24,7 +24,7 @@ Sirens lives in a private repo while it grows up, the write-up, screenshots and 
 
 ```diff
 @@ now.log @@
-+ sirens       v2 for classes and meetings, notes filed straight into the vault
++ sirens       v2 for meetings, notes filed straight into the vault
 + local-ai     quantized LLMs on MLX, measured in tokens per second on my own Mac
 - sleep        deprecated until the exams are over
 ```
